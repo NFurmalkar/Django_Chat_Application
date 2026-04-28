@@ -1,0 +1,211 @@
+{% extends 'website/base.html' %} {% block title %}User Profile {% endblock %}
+{% load static %}
+
+{% block body_block %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static '/css/profile.css' %}" />
+{% endblock %}
+
+<div class="profile-container">
+    <div class="profile-card col-12">
+        <!-- Header Section -->
+        <div class="profile-header">
+            <div class="d-flex align-items-center">
+                <div class="profile-icon">
+                    <img src="https://ui-avatars.com/api/?name={{ request.user.name|urlencode }}&size=64&background=random"
+                  alt="{{ request.user.name }}'s Profile Image"
+                  class=" rounded-circle"/>
+                </div>
+                <div>
+                    <h4 class="profile-title">User Profile</h4>
+                    <p class="profile-subtitle">
+                        Complete your profile information below
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <h3 class="section-title">Personal Details</h3>
+
+            <form method="POST" action="/user_update_profile/{{request.user.id}}/">
+                {% csrf_token %}
+                <div class="row mb-1">
+                    <!-- Name Field -->
+                    <div class="col-md-6 mb-4">
+                        <label for="name" class="form-label field-required">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name"
+                            value="{{request.user.name}}"    required />
+                        </div>
+                        <div class="info-text">Please enter your first and last name</div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="col-md-6 mb-4">
+                        <label for="email" class="form-label field-required">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="example@domain.com"
+                               value="{{request.user.email}}" required readonly/>
+                        </div>
+                        <div class="info-text">
+                            We'll never share your email with anyone else
+                        </div>
+                    </div>
+
+                    <!-- Mobile Number Field -->
+                    <div class="col-md-6 mb-4">
+                        <label for="mobile" class="form-label field-required">Mobile Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-phone"></i>
+                            </span>
+                            <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="+1 (123) 456-7890"
+                               value="{{request.user.mobile}}" required />
+                        </div>
+                        <div class="info-text">Include country code (e.g., +1 for USA)</div>
+                    </div>
+
+                    <!-- Date of Birth Field -->
+                    <div class="col-md-6 mb-4">
+                        <label for="dob" class="form-label">Date of Birth</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-calendar"></i>
+                            </span>
+                            <input type="date" class="form-control" id="dob" name="date_of_birth" value="{{request.user.date_of_birth |date:'Y-m-d'}}" />
+                        </div>
+                        <div class="info-text">Select your date of birth</div>
+                    </div>
+
+                    <!-- Bio Field -->
+                    <div class="col-12 mb-4">
+                        <label for="bio" class="form-label">Bio / About Me</label>
+                        <div class="input-group">
+                            <span class="input-group-text align-items-start pt-3">
+                                <i class="bi bi-text-paragraph"></i>
+                            </span>
+                            <textarea class="form-control bio-textarea" id="bio" name="bio" rows="3" placeholder="Tell us about yourself, your interests, hobbies, etc.">{{request.user.bio}}</textarea>
+                        </div>
+                        <div class="info-text">
+                            Maximum 500 characters. <span class="float-end">0/500</span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mb-4">
+                        <button type="submit" class="btn btn-outline-danger">Save</button>
+                
+                    </div>
+                </div>
+
+                <!-- Profile Image Section -->
+                <!-- <h3 class="section-title mt-5">Profile Picture</h3>
+                <div class="row align-items-center mb-5">
+                    <div class="col-md-4 text-center">
+                        <div class="profile-image-container">
+                            <div class="profile-image-placeholder">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+                            <img src="" class="profile-image d-none" alt="Profile Picture" />
+                        </div>
+                        <a href="#" class="profile-upload-btn mt-3">
+                            <i class="bi bi-cloud-upload me-2"></i>Upload Photo
+                        </a>
+                        <div class="info-text text-center mt-2">
+                            JPG, PNG or GIF, Max 2MB
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="profile-preview">
+                            <div class="preview-title">Profile Preview</div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <div class="field-icon">
+                                            <i class="bi bi-person"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info-text mb-1">Name</div>
+                                            <div class="fw-medium">Not provided</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <div class="field-icon">
+                                            <i class="bi bi-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info-text mb-1">Email</div>
+                                            <div class="fw-medium">Not provided</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <div class="field-icon">
+                                            <i class="bi bi-phone"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info-text mb-1">Mobile</div>
+                                            <div class="fw-medium">Not provided</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <div class="field-icon">
+                                            <i class="bi bi-calendar"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info-text mb-1">Date of Birth</div>
+                                            <div class="fw-medium">Not provided</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex">
+                                        <div class="field-icon">
+                                            <i class="bi bi-text-paragraph"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info-text mb-1">Bio</div>
+                                            <div class="fw-medium">No bio provided yet</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Form Footer with Buttons 
+                <div class="form-footer">
+                    <div>
+                        <button type="button" class="btn btn-cancel btn-lg">
+                            <i class="bi bi-x-circle me-2"></i>Cancel
+                        </button>
+                        <button type="submit" class="btn btn-submit btn-lg ms-3">
+                            <i class="bi bi-check-circle me-2"></i>Save Profile
+                        </button>
+                    </div>
+                    
+                </div>-->
+            </form>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}

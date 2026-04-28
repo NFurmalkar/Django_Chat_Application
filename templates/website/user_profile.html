@@ -1,0 +1,139 @@
+{% extends 'website/base.html' %} {% block title %}User Profile {% endblock %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static '/css/profile.css' %}" />
+    {% endblock %}
+
+{% block body_block %}
+
+<!-- Profile Header -->
+<div class="profile-header d-flex align-items-center gap-4 flex-wrap">
+    <div class="user-avatar">
+        {{ request.user.name|first|upper }}
+    </div>
+    <div class="user-info">
+        <h2 class="mb-1">{{ request.user.name|title }}</h2>
+        <p class="mb-0"><i class="fa-regular fa-envelope me-2"></i>{{ request.user.email }}</p>
+    </div>
+</div>
+
+<!-- Profile Form -->
+<form  method="POST" action="/user_update_profile/{{request.user.id}}/">
+    {% csrf_token %}
+    <div class="card-custom">
+        <div class="card-label">
+            <i class="fa-solid fa-user-pen"></i> Personal Details
+        </div>
+        <div class="row g-3">
+            <!-- Full Name -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold text-secondary">Full Name</label>
+                <div class="input-group">
+                    <span class="input-group-text input-group-text-custom"><i class="fa-solid fa-user"></i></span>
+                    <input type="text" id="name" name="name" class="form-control form-control-custom" value="{{request.user.name}}" placeholder="Your full name" required>
+                </div>
+                <small class="text-muted">Please enter your first and last name</small>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold text-secondary">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text input-group-text-custom"><i class="fa-solid fa-envelope"></i></span>
+                    <input type="email" id="email" name="email" class="form-control form-control-custom" value="{{request.user.email}}"  placeholder="you@example.com" required readonly>
+                </div>
+                <small class="text-muted">We'll never share your email</small>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold text-secondary">Mobile Number</label>
+                <div class="input-group">
+                    <span class="input-group-text input-group-text-custom"><i class="fa-solid fa-mobile-screen"></i></span>
+                    <input type="tel" id="mobile" name="mobile" class="form-control form-control-custom" value="{{request.user.mobile}}" placeholder="Mobile number" required>
+                </div>
+                <small class="text-muted">Include country code (e.g., +91 for INDIA)</small>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold text-secondary">Date of Birth</label>
+                <div class="input-group">
+                    <span class="input-group-text input-group-text-custom"><i class="fa-solid fa-calendar-days"></i></span>
+                    <input type="date" id="dob" name="date_of_birth" class="form-control form-control-custom" value="{{request.user.date_of_birth |date:'Y-m-d'}}" required>
+                </div>
+                <small class="text-muted">Select your date of birth</small>
+            </div>
+
+            <!-- Bio -->
+            <div class="col-12">
+                <label class="form-label fw-semibold text-secondary">Bio / About Me</label>
+                <textarea id="bio" name="bio" class="form-control form-control-custom" rows="4" maxlength="500" placeholder="Tell something about yourself..." required>{{request.user.bio}}</textarea>
+                <div class="char-counter d-flex justify-content-end">
+                    <span id="charCount">0</span>/500
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-end">
+            <button type="submit" class="btn btn-save">
+                <i class="fa-solid fa-floppy-disk me-2"></i> Save Changes
+            </button>
+        </div>
+    </div>
+</form>
+
+{% endblock %}
+
+    <!-- Sidebar toggle + bio counter -->
+    <script>
+        // Sidebar toggle (same as before)
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('mobileToggle');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            overlay.classList.remove('d-none');
+            overlay.classList.add('d-block');
+        }
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            overlay.classList.add('d-none');
+            overlay.classList.remove('d-block');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            if (sidebar.classList.contains('show')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        overlay.addEventListener('click', closeSidebar);
+
+        document.querySelectorAll('.nav-link-custom').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) closeSidebar();
+        });
+
+        // Bio character counter
+        const bioTextarea = document.getElementById('bioTextarea');
+        const charCount = document.getElementById('charCount');
+        if (bioTextarea && charCount) {
+            const updateCount = () => {
+                charCount.textContent = bioTextarea.value.length;
+            };
+            bioTextarea.addEventListener('input', updateCount);
+            updateCount(); // initial count
+        }
+    </script>
+</body>
+</html>

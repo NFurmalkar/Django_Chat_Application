@@ -1,0 +1,19 @@
+
+{% extends 'website/base.html' %}
+
+{% block title %}Dashboard {% endblock %}
+
+{% block body_block %}
+
+ <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+     
+        <div class="container-fluid">
+            <h2 class="fw-bold" style="color:#1e293b;">Welcome back, {{ request.user.name|title }} 👋</h2>
+            <p class="text-muted">Hi..</p>
+        </div>
+    </div>
+
+    
+
+{% endblock %}

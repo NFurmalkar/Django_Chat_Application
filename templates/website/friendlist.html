@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ room_name }}</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+    />
+  </head>
+  <body style="height: 100vh; display: flex; flex-direction: column">
+    <style>
+      .profile-icon {
+        color: #12151a;
+      }
+
+      .chat-container {
+        flex: 1;
+      }
+
+      #chatbox {
+        /* border-radius: 10px; */
+        background-color: #f8f9fa;
+        overflow-y: auto;
+        height: calc(100vh - 180px);
+        padding: 10px;
+      }
+
+      .chat-message {
+        border-radius: 8px;
+        padding: 10px;
+        display: flex;
+        width: fit-content;
+        margin-bottom: 10px;
+        clear: both;
+      }
+
+      .chat-message.sender {
+        background-color: #ffffff;
+        color: #435f7a;
+        margin-left: auto;
+        text-align: right;
+      }
+
+      .chat-message.receiver {
+        background-color: #435f7a;
+        color: white;
+        margin-right: auto;
+        text-align: left;
+      }
+
+      .chat-input {
+        background-color: white;
+      }
+
+      .chat-input button {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        background: #435f7a;
+        color: white;
+        border: none;
+      }
+
+      .chat-input button:hover {
+        background: #2c3e50;
+      }
+
+      .sidebar {
+        background-color: #2c3e50;
+        overflow-y: auto;
+      }
+
+      .sidebar a {
+        background: #2c3e50;
+        color: white;
+      }
+      .sidebar i {
+        color: white;
+      }
+
+      .chats .list-group-item {
+        border: none;
+        border-bottom: 1px solid #e9ecef;
+        padding: 25px 25px 15px 30px;
+        font-size: 18px;
+      }
+
+      .chats .list-group-item:hover {
+        background-color: #435f7a;
+        color: white;
+      }
+
+      /* change border bottom color of the item in the list  */
+      .chats .list-group-item {
+        border-bottom: 1px solid #435f7a;
+        width: 105%;
+      }
+
+      .active {
+        background-color: #435f7a !important;
+        color: white;
+      }
+
+      .logout {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 10px;
+        background-color: #2c3e50;
+      }
+    </style>
+
+    <div class="container-fluid h-100">
+      <div class="row h-100">
+        <!-- User List Sidebar (4 Columns) -->
+        <div class="col-3 sidebar p-3 chats">
+          <h5 class="mb-3 text-white">Chats</h5>
+          <div class="contacts">
+            {% for item in friendList %}
+            <a
+              href="{% url 'chat' item.id %}"
+              class="list-group-item list-group-item-action {% if item.id == room_name %} active {% endif %}" data-id="{{ item.id }}">
+              <div class="d-flex align-items-center">
+                
+                <!-- Message Content and Username -->
+                <div class="w-100">
+                  <div class="d-flex justify-content-between">
+                    <strong class="text-truncate">{{ item.name }}</strong>
+                  </div>
+                    
+                  <!-- Last message preview -->
+                  <!-- <div>
+                    {% if item.last_message %}
+                    <small
+                      class="d-block text-truncate last-msg"
+                      style="max-width: 90%"
+                      id="last-message">
+                      {% if item.last_message.sender == request.user %} You: 
+                      {% endif %} {{ item.last_message.content|truncatewords:5 }}
+                    </small>
+                    {% else %}
+                    <small class="">No messages yet</small>
+                    {% endif %}
+                  </div> -->
+                </div>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+
+          <div class="logout">
+            <h5 class="text-white">
+              <i class="fas fa-user"></i>
+              {{ request.user.email }}
+            </h5>
+            <h5 style="cursor: pointer; font-size: 1rem; margin-top: 5px">
+              <i class="fas fa-sign-out-alt" style="color: red"></i>
+              <a href="{% url 'logout' %}" class="text-white">Logout</a>
+            </h5>
+          </div>
+        </div>
+
+        <!-- Chat Area (8 Columns) -->
+        <div class="col-9 d-flex flex-column chat" data-id="{{ room_name }}">
+          <!-- Chat Header -->
+          <!-- <div class="d-flex align-items-center p-1">
+            <img
+              src="https://ui-avatars.com/api/?name={{ room_name|urlencode }}&size=64&background=random"
+              style="border-radius: 50%; height: 45px; width: auto"
+            />
+            <h3 class="display-5 mb-0" style="padding-left: 10px">
+              {{ room_name }}
+            </h3>
+        
+          </div> -->
+          
+        </div>
+      </div>
+    </div>
+    
+  </body>
+</html>
